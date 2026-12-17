@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Page B</title><style>body{font:14px sans-serif;margin:24px} td,th{padding:6px;border:1px solid #ccc}</style></head>
+<body>
+<h2>Another page, different order and markup</h2>
+<form id="main" onsubmit="window.submitted=true;return false">
+  <table>
+    <tr><td>Remarks</td><td><input id="rem" type="text"></td><td>Total Population (2011) :</td><td><input id="pop" type="number" value="1"></td></tr>
+    <tr><td>Is the village connected by an all-weather road?</td><td>
+      <table id="rbl"><tr><td><input id="r0" type="radio" name="ctl00$rbl" value="Y"><label for="r0">Yes</label></td><td><input id="r1" type="radio" name="ctl00$rbl" value="N"><label for="r1">No</label></td></tr></table></td>
+      <td>गाँव में कुल परिवार</td><td><input id="hi" type="number"></td></tr>
+  </table>
+  <div class="row"><div class="col"><label>Name of the Village</label></div><div class="col"><input id="vn" type="text"></div></div>
+  <div class="row"><label for="female">Number of female members</label><input id="female" type="number"></div>
+  <div class="row"><label for="district">District</label><select id="district" disabled><option value="">Select District</option></select></div>
+  <div class="row"><label for="state">State</label><select id="state"><option value="">Select State</option><option value="B">Bihar</option><option value="U">Uttar Pradesh</option></select></div>
+  <div class="row"><label for="sd">Survey Date</label><input id="sd" type="date"></div>
+  <div class="row">Is water quality tested? <label><input type="radio" name="wq" value="11"> No</label><label><input type="radio" name="wq" value="12"> Yes</label></div>
+  <fieldset><legend>Facilities available</legend>
+    <label><input type="checkbox" name="x[1]"> Bank</label><label><input type="checkbox" name="x[2]" checked> Health centre</label><label><input type="checkbox" name="x[3]"> School</label></fieldset>
+  <div id="later"></div>
+  <h4>First visit</h4><div><label for="pc1">PIN Code</label><input id="pc1"></div>
+  <h4>Second visit</h4><div><label for="pc2">PIN Code</label><input id="pc2"></div>
+  <div><label for="nw">Distance to nearest bank (km)</label><input id="nw" type="number"></div>
+  <button>Save</button>
+</form>
+<script>
+  const $ = (id) => document.getElementById(id);
+  // Districts arrive from the "server" some time after the state is chosen.
+  $('state').addEventListener('change', () => {
+    $('district').disabled = true;
+    setTimeout(() => {
+      $('district').innerHTML = '<option value="">Select District</option>' + ($('state').value === 'U' ? '<option value="7">Lucknow</option><option value="8">Agra</option>' : '<option value="1">Patna</option>');
+      $('district').disabled = false;
+    }, 900);
+  });
+  // Choosing the district reveals another question.
+  $('district').addEventListener('change', () => { $('later').innerHTML = '<label for="tap">Households with tap connection</label><input id="tap" type="number">'; });
+</script>
+</body></html>

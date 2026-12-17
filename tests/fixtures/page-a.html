@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Page A</title><style>html{font-size:62.5%} body{font:14px sans-serif;margin:24px} td,th{padding:6px;border:1px solid #ccc}</style></head>
+<body>
+<h2>Village details</h2>
+<form id="main" onsubmit="window.submitted=true;return false">
+  <div class="form-group"><label for="vn">1. Village Name <span>*</span></label><input id="vn" type="text"></div>
+  <div class="form-group"><label>State</label><select id="state"><option value="">-- Select --</option><option value="9">Uttar Pradesh</option><option value="10">Bihar</option></select></div>
+  <div class="form-group"><label>District</label><select id="district"><option value="">-- Select --</option><option value="101">Agra</option><option value="102">Lucknow</option></select></div>
+  <div class="form-group"><label for="pop">Total population (2011)</label><input id="pop" type="number"></div>
+  <div class="form-group"><label for="male">Number of male members</label><input id="male" type="number"></div>
+  <div class="form-group"><label for="sd">Survey date</label><input id="sd" type="date"></div>
+  <div class="form-group"><label for="rem">Remarks</label><textarea id="rem"></textarea></div>
+  <div class="form-group"><label for="pc">PIN Code</label><input id="pc" type="text"></div>
+  <div class="form-group"><label for="hi">गाँव में कुल परिवार</label><input id="hi" type="number"></div>
+  <p>Is the village connected by an all-weather road?
+     <label><input type="radio" name="road" value="1"> Yes</label> <label><input type="radio" name="road" value="0"> No</label></p>
+  <fieldset><legend>Facilities available</legend>
+    <label><input type="checkbox" name="fac" value="s"> School</label>
+    <label><input type="checkbox" name="fac" value="h"> Health centre</label>
+    <label><input type="checkbox" name="fac" value="b"> Bank</label></fieldset>
+  <label><input type="checkbox" id="decl"> Gram Sabha meeting held</label>
+  <h3>Drinking water</h3>
+  <table><thead><tr><th>S.No.</th><th>Question</th><th>Answer</th><th>Remarks</th></tr></thead><tbody>
+    <tr><td>1</td><td>Households with tap connection</td><td><input type="number" id="tap"></td><td><input type="text" id="tapr"></td></tr>
+    <tr><td>2</td><td>Is water quality tested?</td><td><select id="wq"><option>Select</option><option>Yes</option><option>No</option></select></td><td><input type="text"></td></tr>
+  </tbody></table>
+  <div><label for="aad">Aadhaar Number</label><input id="aad" type="text"></div>
+  <div><label for="otp">Enter OTP</label><input id="otp" type="text"></div>
+  <input type="hidden" name="token" value="hidden-secret">
+  <button>Save</button>
+</form>
+<form id="login"><label for="u">Officer code</label><input id="u" type="text"><label for="p">Password</label><input id="p" type="password"></form>
+</body></html>

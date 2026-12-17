@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Page C</title></head><body>
+<h2>Postback page</h2>
+<form id="f" method="get">
+  <div><label for="state">State</label><select id="state" name="state" onchange="this.form.submit()"><option value="">Select</option><option value="9">Uttar Pradesh</option><option value="10">Bihar</option></select></div>
+  <div><label for="district">District</label><select id="district" name="district" onchange="this.form.submit()"><option value="">Select</option></select></div>
+</form>
+<form onsubmit="window.submitted=true;return false">
+  <div><label for="vn">Village Name</label><input id="vn" maxlength="3"></div>
+  <div><label for="pop">Total population (2011)</label><input id="pop" type="number" max="500"></div>
+  <div><label for="pc">PIN Code</label><input id="pc" readonly></div>
+  <div class="blk"><em data-q>Is water quality tested?</em><div class="zz" data-dd tabindex="0"><b>Pick</b></div></div>
+  <button>Save</button>
+</form>
+<script>
+  const q = new URLSearchParams(location.search), $ = (i) => document.getElementById(i);
+  sessionStorage.loads = Number(sessionStorage.loads || 0) + 1;
+  if (q.get('state') === '9') $('district').innerHTML = '<option value="">Select</option><option value="1">Agra</option><option value="2">Lucknow</option>';
+  $('state').value = q.get('state') || ''; $('district').value = q.get('district') || '';
+  const dd = document.querySelector('[data-dd]');
+  dd.addEventListener('mousedown', () => {
+    if (document.querySelector('.pop')) return;
+    const pop = document.body.appendChild(Object.assign(document.createElement('section'), { className: 'pop' }));
+    for (const t of ['Yes', 'No']) { const o = pop.appendChild(document.createElement('i')); o.textContent = t; o.style.display = 'block'; o.onclick = () => { dd.firstChild.textContent = t; pop.remove(); }; }
+  });
+</script></body></html>
